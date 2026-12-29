@@ -818,6 +818,17 @@ h6 {
   padding: 160px 0 80px 0;
   text-align: center;
   position: relative;
+  overflow: hidden;
+}
+
+.page-title .bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .page-title:before {
@@ -825,6 +836,11 @@ h6 {
   background: color-mix(in srgb, var(--background-color), transparent 30%);
   position: absolute;
   inset: 0;
+  z-index: 2;
+}
+
+.page-title .container {
+  z-index: 3;
 }
 
 .page-title h1 {
@@ -932,7 +948,8 @@ section,
   justify-content: center;
 }
 
-.hero img {
+.hero img,
+.hero video {
   position: absolute;
   inset: 0;
   display: block;
@@ -940,6 +957,14 @@ section,
   height: 100%;
   object-fit: cover;
   z-index: 1;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero video,
+  .page-title .bg-video {
+    display: none;
+  }
 }
 
 .hero:before {

@@ -206,4 +206,13 @@
   window.addEventListener('load', navmenuScrollspy);
   document.addEventListener('scroll', navmenuScrollspy);
 
+  /**
+   * Respect reduced-motion preference for background videos
+   */
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.hero video, .page-title .bg-video').forEach(video => {
+      video.pause();
+    });
+  }
+
 })();
