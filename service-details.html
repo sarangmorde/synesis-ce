@@ -106,7 +106,7 @@
           </div>
 
           <div class="col-lg-8" data-aos="fade-up" data-aos-delay="200">
-            <img src="assets/img/services.jpg" alt="Synesis CE multidisciplinary engineering services" class="img-fluid services-img rounded-4 mb-4">
+            <img id="discipline-img" src="assets/img/mep/service-mechanical.jpg" alt="Mechanical Services plantroom with HVAC ductwork and hydronic piping" class="img-fluid services-img rounded-4 mb-4">
 
             <!-- Mechanical Services -->
             <div id="mechanical" class="discipline-panel">
@@ -270,11 +270,38 @@
     (function () {
       const links = document.querySelectorAll('#discipline-nav a[data-discipline]');
       const panels = document.querySelectorAll('.discipline-panel');
+      const imgEl = document.getElementById('discipline-img');
+      const disciplineMedia = {
+        'mechanical': {
+          src: 'assets/img/mep/service-mechanical.jpg',
+          alt: 'Mechanical Services plantroom with HVAC ductwork and hydronic piping'
+        },
+        'electrical': {
+          src: 'assets/img/mep/service-electrical.jpg',
+          alt: 'Electrical Services LV switchgear panels, cable containment, and schematic diagram'
+        },
+        'public-health': {
+          src: 'assets/img/mep/service-public-health.jpg',
+          alt: 'Public Health Services domestic hot and cold water and drainage pipework risers'
+        },
+        'bim': {
+          src: 'assets/img/mep/service-bim.jpg',
+          alt: 'BIM and Digital Engineering 3D coordinated MEP model and construction drawings'
+        },
+        'sustainability': {
+          src: 'assets/img/mep/service-sustainability.jpg',
+          alt: 'Sustainability and Building Performance solar PV, energy rating, and thermal modelling'
+        }
+      };
 
       function showDiscipline(id) {
         const target = document.getElementById(id) ? id : 'mechanical';
         panels.forEach(p => p.classList.toggle('d-none', p.id !== target));
         links.forEach(l => l.classList.toggle('active', l.getAttribute('data-discipline') === target));
+        if (imgEl && disciplineMedia[target]) {
+          imgEl.src = disciplineMedia[target].src;
+          imgEl.alt = disciplineMedia[target].alt;
+        }
       }
 
       links.forEach(link => {
