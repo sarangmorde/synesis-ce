@@ -16,7 +16,7 @@
   <meta property="og:url" content="https://synesis-ce.com/service-details.html">
   <meta property="og:site_name" content="Synesis CE">
 
-  <!-- Favicons (WIP: Replace with final Synesis CE icons in Milestone 2) -->
+  <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
@@ -42,7 +42,7 @@
     <div class="container-fluid container-xl position-relative d-flex align-items-center">
 
       <a href="index.html" class="logo d-flex align-items-center me-auto">
-        <h1 class="sitename">Synesis CE</h1>
+        <img src="assets/img/logo-white.png" alt="Synesis Consulting Engineers">
       </a>
 
       <nav id="navmenu" class="navmenu">
@@ -73,6 +73,9 @@
 
     <!-- Page Title -->
     <div class="page-title dark-background" data-aos="fade" style="background-image: url(assets/img/page-title-bg.webp);">
+      <video class="bg-video" autoplay muted loop playsinline preload="auto" poster="assets/img/page-title-bg.webp" aria-hidden="true">
+        <source src="assets/video/services-team.mp4" type="video/mp4">
+      </video>
       <div class="container position-relative">
         <h1>One Team, Every Discipline</h1>
         <p>From Mechanical, Electrical and Public Health engineering to BIM and Building Performance, our multidisciplinary approach brings every aspect of building services together.</p>
@@ -106,7 +109,7 @@
           </div>
 
           <div class="col-lg-8" data-aos="fade-up" data-aos-delay="200">
-            <img src="assets/img/services.jpg" alt="Synesis CE multidisciplinary engineering services" class="img-fluid services-img rounded-4 mb-4">
+            <img id="discipline-img" src="assets/img/mep/service-mechanical.jpg" alt="Mechanical Services plantroom with HVAC ductwork and hydronic piping" class="img-fluid services-img rounded-4 mb-4">
 
             <!-- Mechanical Services -->
             <div id="mechanical" class="discipline-panel">
@@ -191,7 +194,7 @@
       <div class="row gy-4">
         <div class="col-lg-4 col-md-6 footer-about">
           <a href="index.html" class="logo d-flex align-items-center">
-            <span class="sitename">Synesis CE</span>
+            <img src="assets/img/logo-white.png" alt="Synesis Consulting Engineers">
           </a>
           <div class="footer-contact pt-3">
             <p><strong>London, UK:</strong> 167-169, Great Portland St, 5th Floor, London, W1W 5PF</p>
@@ -270,11 +273,38 @@
     (function () {
       const links = document.querySelectorAll('#discipline-nav a[data-discipline]');
       const panels = document.querySelectorAll('.discipline-panel');
+      const imgEl = document.getElementById('discipline-img');
+      const disciplineMedia = {
+        'mechanical': {
+          src: 'assets/img/mep/service-mechanical.jpg',
+          alt: 'Mechanical Services plantroom with HVAC ductwork and hydronic piping'
+        },
+        'electrical': {
+          src: 'assets/img/mep/service-electrical.jpg',
+          alt: 'Electrical Services LV switchgear panels, cable containment, and schematic diagram'
+        },
+        'public-health': {
+          src: 'assets/img/mep/service-public-health.jpg',
+          alt: 'Public Health Services domestic hot and cold water and drainage pipework risers'
+        },
+        'bim': {
+          src: 'assets/img/mep/service-bim.jpg',
+          alt: 'BIM and Digital Engineering 3D coordinated MEP model and construction drawings'
+        },
+        'sustainability': {
+          src: 'assets/img/mep/service-sustainability.jpg',
+          alt: 'Sustainability and Building Performance solar PV, energy rating, and thermal modelling'
+        }
+      };
 
       function showDiscipline(id) {
         const target = document.getElementById(id) ? id : 'mechanical';
         panels.forEach(p => p.classList.toggle('d-none', p.id !== target));
         links.forEach(l => l.classList.toggle('active', l.getAttribute('data-discipline') === target));
+        if (imgEl && disciplineMedia[target]) {
+          imgEl.src = disciplineMedia[target].src;
+          imgEl.alt = disciplineMedia[target].alt;
+        }
       }
 
       links.forEach(link => {
